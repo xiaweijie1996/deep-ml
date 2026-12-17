@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:06:51.653Z",
+  "generated_at": "2026-12-17T12:09:11.768Z",
   "items": {
     "problem:2": {
       "kind": "problem",
@@ -78,6 +78,17 @@
       "last_pushed_at": "2026-12-17T10:06:51.665Z",
       "language": "python",
       "lines": 17
+    },
+    "math:187": {
+      "kind": "math",
+      "id": "187",
+      "title": "Adjacency, Degree and the Normalized Adjacency Matrix",
+      "difficulty": "easy",
+      "category": "Graph Neural Networks",
+      "url": "https://www.deep-ml.com/math-problems/187",
+      "path": "math/0187-adjacency-degree-and-the-normalized-adjacency-matrix",
+      "first_solved_at": "2026-12-17T12:09:10.434Z",
+      "last_pushed_at": "2026-12-17T12:09:10.434Z"
     }
   }
 }
