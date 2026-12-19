@@ -1,18 +1,14 @@
 import torch
 
 def solve_jacobi(A, b, n) -> torch.Tensor:
-    """
-    Solve Ax = b using the Jacobi iterative method for n iterations.
-    A: (m,m) tensor; b: (m,) tensor; n: number of iterations.
-    Returns a 1-D tensor of length m, rounded to 4 decimals.
-    """
-    A_t = torch.as_tensor(A, dtype=torch.float)
-    b_t = torch.as_tensor(b, dtype=torch.float)
-    # Your implementation here
+    A = torch.as_tensor(A, dtype=torch.float64)
+    b = torch.as_tensor(b, dtype=torch.float64)
+
+    d = torch.diagonal(A)        # a_ii
+    R = A - torch.diag(d)        # off-diagonal part of A
     x = torch.zeros_like(b)
 
-    for _iter in range(n):
-        for i in range(x.shape[0]):
-            x[i] = (b[i]-torch.matmul(A[i,:],x) + A[i,i]*x[i]) /A[i,i]
+    for _ in range(n):
+        x = (b - R @ x) / d      # every x[i] uses only the previous iterate
 
-    return x
+    return torch.round(x, decimals=4)
